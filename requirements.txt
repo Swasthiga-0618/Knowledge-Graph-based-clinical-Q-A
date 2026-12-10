@@ -1,11 +1,18 @@
-google-genai>=3.9
-groq>=1.7
-anthropic>=2.19        # optional, only for KGQA_LLM_PROVIDER=anthropic
-pydantic>=2.7
-networkx>=3.3
-rank_bm25>=0.2.2
-pymupdf>=1.24
-python-dotenv>=1.0
-neo4j>=5.20
-streamlit>=1.35
-pytest>=8.0
+# Exact versions tested with this project (Python 3.13). Pinned so a fresh install or a
+# Streamlit Cloud deployment gets the same, known-good behaviour.
+google-genai==3.9.0
+pydantic==2.14.4
+networkx==3.7
+rank-bm25==0.2.2
+pymupdf==2.2
+python-dotenv==1.2.4
+streamlit==1.68.0
+tzdata==2026.6          # time zones for the daily quota reset (needed on Windows)
+
+# Optional providers / backends
+groq==1.7.0             # KGQA_ANSWER_PROVIDER=groq
+anthropic==2.19.0       # KGQA_LLM_PROVIDER=anthropic
+neo4j==6.4.1            # KGQA_GRAPH_BACKEND=neo4j
+
+# Development
+pytest==9.2.0

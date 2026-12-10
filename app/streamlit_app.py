@@ -214,7 +214,6 @@ with st.sidebar:
         for d in all_docs.values():
             if d["doc_id"] in graph_docs:
                 by_spec[d.get("specialty") or "Other"].append(d)
-        pending = len(all_docs) - sum(len(v) for v in by_spec.values())
         with st.expander(f"Covered conditions ({len(graph_docs)})"):
             for spec in sorted(by_spec):
                 st.markdown(f"**{spec}**")
@@ -222,8 +221,6 @@ with st.sidebar:
                     icd = f" <small>· {', '.join(d['icd10'])}</small>" if d.get("icd10") else ""
                     link = f"[{d['title']}]({d['source_url']})" if d.get("source_url") else d["title"]
                     st.markdown(f"- {link}{icd}", unsafe_allow_html=True)
-            if pending:
-                st.caption(f"{pending} more STWs are downloaded and waiting to be added to the graph.")
     except SystemExit as e:
         st.warning(str(e))
 
@@ -235,13 +232,25 @@ with st.sidebar:
     if SESSION_LIMIT:
         left = max(SESSION_LIMIT - st.session_state.new_questions, 0)
         st.caption(f"Demo: {left} of {SESSION_LIMIT} new questions left this visit. Example questions are unlimited.")
-    st.caption(DISCLAIMER)
+    st.divider()
+    st.caption("**About this demo**  \n"
+               "Independent project, not affiliated with or endorsed by ICMR.  \n"
+               "Questions are sent to Google's Gemini API, so don't enter patient details.  \n"
+               "For education only, not medical advice. Verify answers against the cited STW.")
 
 
 # -------------------------------------------------------------------------- main
 st.title("🩺 Clinical Q&A")
-st.caption("Answers from a knowledge graph built from official ICMR Standard Treatment Workflows. "
+st.caption("Answers from a knowledge graph built from ICMR Standard Treatment Workflows. "
            "Every fact is cited to its PDF page.")
+with st.expander("ℹ️ About this demo -- please read", expanded=not st.session_state.history):
+    st.markdown(
+        "- **Independent project.** Built on publicly available ICMR Standard Treatment Workflows; "
+        "**not affiliated with or endorsed by ICMR**. Each answer links to the official PDF.\n"
+        "- **No patient details.** Questions are sent to Google's Gemini API. Do not enter names or any "
+        "patient-identifiable information.\n"
+        "- **Not medical advice.** Answers come only from the STWs in the knowledge graph and can be incomplete "
+        "or wrong. For education and demonstration only; always check the cited source and use clinical judgement.")
 
 for i, item in enumerate(st.session_state.history):
     render_item(i, item)
@@ -258,7 +267,7 @@ if not st.session_state.history and not pending_q:
                     st.session_state.pending = q_
                     st.rerun()
 
-typed = st.chat_input("Ask about a condition covered by the ICMR STWs…")
+typed = st.chat_input("Ask about a condition covered by the STWs (no patient details)…")
 question = (typed or pending_q or "").strip()
 if question:
     with st.chat_message("user"):

@@ -16,8 +16,9 @@ from .ingest import load_chunks, load_documents
 from .llm import parse
 from .retrieval import BaselineRetriever, ChunkIndex, Context, KGRetriever
 
-DISCLAIMER = ("Based on ICMR Standard Treatment Workflows. For education and decision support only -- "
-              "not a substitute for clinical judgement.")
+DISCLAIMER = ("Independent demo built on publicly available ICMR Standard Treatment Workflows; not affiliated "
+              "with or endorsed by ICMR. For education only -- not medical advice. Always verify against the "
+              "official STW and use clinical judgement.")
 
 PROMPT_VERSION = "v2-structured"  # bump when SYSTEM / schema change, to invalidate the answer cache
 
