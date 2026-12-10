@@ -34,6 +34,23 @@ The graph holds extracted facts with short quotes and links to the official ICMR
 PDFs themselves are not included, since ICMR does not permit redistribution. To rebuild the
 graph from the PDFs or add more STWs, follow *Setup* and *Run* below.
 
+## Deploy a public demo (Streamlit Community Cloud, free)
+
+1. Sign in at https://share.streamlit.io with the GitHub account that owns this repo.
+2. **Create app** → repository `Swasthiga-0618/Knowledge-Graph-based-clinical-Q-A`, branch
+   `main`, main file `app/streamlit_app.py`.
+3. **Advanced settings** → Python 3.13, and in **Secrets** add:
+   ```toml
+   GEMINI_API_KEY = "your-key"
+   KGQA_SESSION_LIMIT = "10"
+   ```
+4. **Deploy**, then make the app public under *App settings → Sharing*.
+
+The example questions are pre-answered in `data/demo_answers.json`, so they respond instantly
+and use no API quota. `KGQA_SESSION_LIMIT` caps new questions per visitor so the free Gemini
+quota isn't used up. After rebuilding the graph, run `python scripts/build_demo_cache.py`
+and push. Every push redeploys the app automatically.
+
 ## Architecture
 
 ```

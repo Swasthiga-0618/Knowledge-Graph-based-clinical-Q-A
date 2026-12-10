@@ -1,0 +1,563 @@
+{
+ "42fa3529c2ae3a23236d0e50dbc7c6fe7b5f702ce44cfb679706c41460dc8069": {
+  "answer": {
+   "answerable": true,
+   "summary": "The first-line inhaler treatments for moderate COPD include Levosalbutamol and Tiotropium.",
+   "summary_refs": [
+    "F1",
+    "F2"
+   ],
+   "treatment": [
+    {
+     "drug": "Levosalbutamol",
+     "dose": "50 µg",
+     "route": "inhalation",
+     "frequency": "2 puffs prn",
+     "duration": "",
+     "patient_group": "",
+     "when": "Moderate COPD",
+     "refs": [
+      "F1"
+     ]
+    },
+    {
+     "drug": "Tiotropium",
+     "dose": "9 µg",
+     "route": "inhalation",
+     "frequency": "2 puffs OD",
+     "duration": "",
+     "patient_group": "",
+     "when": "Moderate COPD",
+     "refs": [
+      "F2"
+     ]
+    }
+   ],
+   "referral": [],
+   "red_flags": [],
+   "investigations": [],
+   "other": []
+  },
+  "model": "gemini-3.5-flash-lite",
+  "question": "What is the first-line inhaler treatment for moderate COPD?",
+  "mode": "kg"
+ },
+ "cf9f580efa009f78ebcef5d699dcb1f5053919b90dfbde4f195d77bfab841109": {
+  "answer": {
+   "answerable": true,
+   "summary": "Some dehydration is treated with oral rehydration salts administered at a dose of 75 ml/kg over a 4-hour period at a clinic or daycare facility if the weight is known.",
+   "summary_refs": [
+    "F7"
+   ],
+   "treatment": [
+    {
+     "drug": "Oral rehydration salts",
+     "dose": "75 ml /kg",
+     "route": "oral",
+     "frequency": "",
+     "duration": "over 4 hour period",
+     "patient_group": "",
+     "when": "some dehydration if weight is known",
+     "refs": [
+      "F7"
+     ]
+    }
+   ],
+   "referral": [],
+   "red_flags": [],
+   "investigations": [],
+   "other": []
+  },
+  "model": "gemini-3.5-flash-lite",
+  "question": "How is some dehydration from diarrhoea treated in a child?",
+  "mode": "kg"
+ },
+ "dd3e0de6d051f038c8504d5b09b0a2afca2b61cf68f854292c2914b520c6468a": {
+  "answer": {
+   "answerable": true,
+   "summary": "Septic shock in children is managed with oxygen administration, initial and repeat fluid boluses using normal saline, and second-line treatments like adrenaline infusion, alongside first-line antibiotics such as cefotaxime or ceftriaxone combined with gentamicin depending on the child's age.",
+   "summary_refs": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7"
+   ],
+   "treatment": [
+    {
+     "drug": "Adrenaline",
+     "dose": "0.1 microgram/kg/min",
+     "route": "Inj infusion",
+     "frequency": "continuous",
+     "duration": "",
+     "patient_group": "",
+     "when": "second-line, if shock persists after fluid boluses",
+     "refs": [
+      "F1"
+     ]
+    },
+    {
+     "drug": "Cefotaxime",
+     "dose": "200 mg/kg",
+     "route": "Inj",
+     "frequency": "divided 6-8hrly",
+     "duration": "",
+     "patient_group": "<3 months",
+     "when": "first-line",
+     "refs": [
+      "F2"
+     ]
+    },
+    {
+     "drug": "Ceftriaxone",
+     "dose": "100 mg/kg/day",
+     "route": "Inj",
+     "frequency": "2 divided doses",
+     "duration": "",
+     "patient_group": ">3 months",
+     "when": "first-line",
+     "refs": [
+      "F3"
+     ]
+    },
+    {
+     "drug": "Gentamicin",
+     "dose": "5-7.5 mg/kg",
+     "route": "Inj",
+     "frequency": "single dose /day",
+     "duration": "",
+     "patient_group": "<3 months",
+     "when": "first-line",
+     "refs": [
+      "F4"
+     ]
+    },
+    {
+     "drug": "Normal saline",
+     "dose": "20 ml/kg",
+     "route": "IV",
+     "frequency": "repeat bolus",
+     "duration": "over 30 minutes",
+     "patient_group": "",
+     "when": "second-line, if no improvement after initial fluid bolus",
+     "refs": [
+      "F5"
+     ]
+    },
+    {
+     "drug": "Normal saline",
+     "dose": "20 ml/kg",
+     "route": "IV",
+     "frequency": "single dose",
+     "duration": "over 20- 30 minutes",
+     "patient_group": "",
+     "when": "first-line, poor peripheral perfusion",
+     "refs": [
+      "F6"
+     ]
+    },
+    {
+     "drug": "Oxygen",
+     "dose": "",
+     "route": "face mask @ 4-6 lit/min, or hood @8-10 lit or nasal prongs 1-2 lit/min",
+     "frequency": "",
+     "duration": "",
+     "patient_group": "",
+     "when": "first-line, poor peripheral perfusion, maintain SpO2 >95%",
+     "refs": [
+      "F7"
+     ]
+    }
+   ],
+   "referral": [],
+   "red_flags": [],
+   "investigations": [],
+   "other": []
+  },
+  "model": "gemini-3.5-flash-lite",
+  "question": "How is septic shock in children managed?",
+  "mode": "kg"
+ },
+ "f49b0adea41d44c0944f7f8c9c596dd65dfc88b8d345b2e77be04d2135a293b3": {
+  "answer": {
+   "answerable": true,
+   "summary": "The warning signs (red flags) associated with dengue fever include abdominal pain or tenderness, clinical fluid accumulation, hepatomegaly greater than 2 cm, mucosal bleed, persistent vomiting, and shock.",
+   "summary_refs": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6"
+   ],
+   "treatment": [],
+   "referral": [],
+   "red_flags": [
+    {
+     "text": "Abdominal pain or tenderness",
+     "refs": [
+      "F1"
+     ]
+    },
+    {
+     "text": "Clinical fluid accumulation",
+     "refs": [
+      "F2"
+     ]
+    },
+    {
+     "text": "Hepatomegaly greater than 2 cm",
+     "refs": [
+      "F3"
+     ]
+    },
+    {
+     "text": "Mucosal bleed",
+     "refs": [
+      "F4"
+     ]
+    },
+    {
+     "text": "Persistent vomiting",
+     "refs": [
+      "F5"
+     ]
+    },
+    {
+     "text": "Shock",
+     "refs": [
+      "F6"
+     ]
+    }
+   ],
+   "investigations": [],
+   "other": []
+  },
+  "model": "gemini-3.5-flash-lite",
+  "question": "What are the warning signs in dengue?",
+  "mode": "kg"
+ },
+ "8e815bc6f177308ae975a53050d98296a4c895522c288f7f47123cab0203e565": {
+  "answer": {
+   "answerable": true,
+   "summary": "NSAIDs should be avoided for fever in dengue.",
+   "summary_refs": [
+    "F10"
+   ],
+   "treatment": [],
+   "referral": [],
+   "red_flags": [],
+   "investigations": [],
+   "other": [
+    {
+     "text": "avoid NSAIDs for fever",
+     "refs": [
+      "F10"
+     ]
+    }
+   ]
+  },
+  "model": "gemini-3.5-flash-lite",
+  "question": "Which drugs should be avoided for fever in dengue?",
+  "mode": "kg"
+ },
+ "4d1a235127796e8e0413451eb81b0ac3a9548a530806f367d3378546a4619770": {
+  "answer": {
+   "answerable": true,
+   "summary": "Lumbar puncture is contraindicated in Acute Encephalitis Syndrome if there is papilledema, platelet count less than 50,000, focal neurological deficits, asymmetric or unreactive pupils, or decerebrate or decorticate posturing.",
+   "summary_refs": [
+    "F1"
+   ],
+   "treatment": [],
+   "referral": [],
+   "red_flags": [],
+   "investigations": [],
+   "other": [
+    {
+     "text": "Lumbar puncture is contraindicated in Acute Encephalitis Syndrome if papilledema, platelet count < 50,000, focal neurological deficits, asymmetric/unreactive pupils, or decerebrate/decorticate posturing are present.",
+     "refs": [
+      "F1"
+     ]
+    }
+   ]
+  },
+  "model": "gemini-3.5-flash-lite",
+  "question": "When is lumbar puncture contraindicated in encephalitis?",
+  "mode": "kg"
+ },
+ "a869cb88f655bfb5c88e418b5f2746f4d2e88f52d8a30d41c39e8f4e2853ac98": {
+  "answer": {
+   "answerable": true,
+   "summary": "Children with diarrhoea should be referred to hospital under conditions such as persistent diarrhea with dehydration, severe dehydration, hypernatremic or hyponatremic dehydration, severe malnutrition, HIV, or dysentery with specific risk factors like age under 1 year, measles, dehydration, or no improvement on antibiotics.",
+   "summary_refs": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F7",
+    "F8"
+   ],
+   "treatment": [],
+   "referral": [
+    {
+     "text": "Persistent diarrhea with dehydration",
+     "refs": [
+      "F1"
+     ]
+    },
+    {
+     "text": "Hypernatremic (Na >145mmol/L) or hyponatremic dehydration (Na <135 mmol/L)",
+     "refs": [
+      "F2"
+     ]
+    },
+    {
+     "text": "Severe dehydration",
+     "refs": [
+      "F3"
+     ]
+    },
+    {
+     "text": "Severe malnutrition or HIV",
+     "refs": [
+      "F4"
+     ]
+    },
+    {
+     "text": "Dysentery in children age <1 yr, with measles in past 6 weeks, dehydration, or sick",
+     "refs": [
+      "F7"
+     ]
+    },
+    {
+     "text": "Dysentery with no improvement on antibiotics",
+     "refs": [
+      "F8"
+     ]
+    }
+   ],
+   "red_flags": [],
+   "investigations": [],
+   "other": []
+  },
+  "model": "gemini-3.5-flash-lite",
+  "question": "When should a child with diarrhoea be referred to hospital?",
+  "mode": "kg"
+ },
+ "fa4ca57942dd243e34a6eab7436cdc6008d01384b6d172dd854d0404c931b256": {
+  "answer": {
+   "answerable": true,
+   "summary": "A child with fever should be referred to tertiary care when there is a need for intensive care, complex multi-system disease, or confirmed complications of the primary illness.",
+   "summary_refs": [
+    "F1"
+   ],
+   "treatment": [],
+   "referral": [
+    {
+     "text": "Need for intensive care, complex multi-system disease, or confirmed complications of the primary illness",
+     "refs": [
+      "F1"
+     ]
+    }
+   ],
+   "red_flags": [],
+   "investigations": [],
+   "other": []
+  },
+  "model": "gemini-3.5-flash-lite",
+  "question": "When should a child with fever be referred to a tertiary care centre?",
+  "mode": "kg"
+ },
+ "f2e909d7f9a099d2823db9c5dbc1981e50933efb782a3237e7794e46abe6b84c": {
+  "answer": {
+   "answerable": true,
+   "summary": "Ceftriaxone is used to treat Acute Encephalitis Syndrome, Community Acquired Pneumonia, Sepsis and septic shock in children, Severe acute malnutrition, and Severe pneumonia in children, with varying doses depending on the condition.",
+   "summary_refs": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5"
+   ],
+   "treatment": [
+    {
+     "drug": "Ceftriaxone",
+     "dose": "100 mg/kg/day",
+     "route": "",
+     "frequency": "in 2 divided doses",
+     "duration": "10-14 days",
+     "patient_group": "",
+     "when": "Acute Encephalitis Syndrome",
+     "refs": [
+      "F1"
+     ]
+    },
+    {
+     "drug": "Ceftriaxone",
+     "dose": "1 gram",
+     "route": "IV",
+     "frequency": "BD",
+     "duration": "",
+     "patient_group": "Hospitalized non-ICU setting",
+     "when": "Community Acquired Pneumonia",
+     "refs": [
+      "F2"
+     ]
+    },
+    {
+     "drug": "Ceftriaxone",
+     "dose": "100 mg/kg/day",
+     "route": "Inj",
+     "frequency": "2 divided doses",
+     "duration": "",
+     "patient_group": ">3 months",
+     "when": "Sepsis and septic shock in children",
+     "refs": [
+      "F3"
+     ]
+    },
+    {
+     "drug": "Ceftriaxone",
+     "dose": "50 mg/kg",
+     "route": "IV",
+     "frequency": "OD",
+     "duration": "7-10 days",
+     "patient_group": "",
+     "when": "Severe acute malnutrition",
+     "refs": [
+      "F4"
+     ]
+    },
+    {
+     "drug": "Ceftriaxone",
+     "dose": "",
+     "route": "",
+     "frequency": "",
+     "duration": "",
+     "patient_group": "",
+     "when": "Severe pneumonia in children",
+     "refs": [
+      "F5"
+     ]
+    }
+   ],
+   "referral": [],
+   "red_flags": [],
+   "investigations": [],
+   "other": []
+  },
+  "model": "gemini-3.5-flash-lite",
+  "question": "Which conditions are treated with ceftriaxone, and at what dose?",
+  "mode": "kg"
+ },
+ "a6c7db96c4aa398730d887ec16f18b288c0f297e818a5ee0d1f5b07e39b69024": {
+  "answer": {
+   "answerable": true,
+   "summary": "Oxygen therapy is recommended for several conditions including severe COPD exacerbation, acute respiratory infection in adults, sepsis and septic shock in children, severe acute asthma, severe pneumonia in children, and shock.",
+   "summary_refs": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7"
+   ],
+   "treatment": [
+    {
+     "drug": "Oxygen therapy",
+     "dose": "target spO2 of 92%",
+     "route": "inhalation",
+     "frequency": "",
+     "duration": "",
+     "patient_group": "",
+     "when": "Severe COPD exacerbation if spO2 monitoring available",
+     "refs": [
+      "F1"
+     ]
+    },
+    {
+     "drug": "Oxygen",
+     "dose": "4-6 litres per minute",
+     "route": "face mask",
+     "frequency": "",
+     "duration": "during shift",
+     "patient_group": "",
+     "when": "Acute Respiratory Infection in Adults if referring to a higher center",
+     "refs": [
+      "F2"
+     ]
+    },
+    {
+     "drug": "Oxygen",
+     "dose": "",
+     "route": "face mask @ 4-6 lit/min, or hood @8-10 lit or nasal prongs 1-2 lit/min",
+     "frequency": "",
+     "duration": "",
+     "patient_group": "children",
+     "when": "Sepsis and septic shock with poor peripheral perfusion",
+     "refs": [
+      "F3"
+     ]
+    },
+    {
+     "drug": "Oxygen",
+     "dose": "",
+     "route": "Inhalation",
+     "frequency": "",
+     "duration": "",
+     "patient_group": "",
+     "when": "Severe acute asthma to maintain spO2 92-95%",
+     "refs": [
+      "F4"
+     ]
+    },
+    {
+     "drug": "Oxygen",
+     "dose": "1-2 L/min",
+     "route": "mask",
+     "frequency": "",
+     "duration": "",
+     "patient_group": "children",
+     "when": "Severe pneumonia to maintain oxygen saturation> 95%",
+     "refs": [
+      "F5"
+     ]
+    },
+    {
+     "drug": "Oxygen",
+     "dose": "4-6 L/min",
+     "route": "hood",
+     "frequency": "",
+     "duration": "",
+     "patient_group": "children",
+     "when": "Severe pneumonia to maintain oxygen saturation> 95%",
+     "refs": [
+      "F6"
+     ]
+    },
+    {
+     "drug": "Oxygen",
+     "dose": "",
+     "route": "",
+     "frequency": "",
+     "duration": "",
+     "patient_group": "",
+     "when": "Shock",
+     "refs": [
+      "F7"
+     ]
+    }
+   ],
+   "referral": [],
+   "red_flags": [],
+   "investigations": [],
+   "other": []
+  },
+  "model": "gemini-3.5-flash-lite",
+  "question": "In which conditions is oxygen therapy recommended?",
+  "mode": "kg"
+ }
+}

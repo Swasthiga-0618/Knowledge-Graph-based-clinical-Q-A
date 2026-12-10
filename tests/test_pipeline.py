@@ -439,3 +439,22 @@ def test_api_client_created_once_across_threads():
     ts = [threading.Thread(target=lambda: got.append(client())) for _ in range(4)]
     [t.start() for t in ts]; [t.join() for t in ts]
     assert len(made) == 1 and all(g is made[0] for g in got)
+
+
+def test_demo_answers_served_without_api_call(monkeypatch, tmp_path):
+    import json
+    from kgqa import qa
+    from kgqa.qa import ClinicalAnswer
+    ctx = _ctx()
+    key = qa._cache_key("demo q?", ctx)
+    ans = ClinicalAnswer(answerable=True, summary="from demo", summary_refs=["F1"], treatment=[],
+                         referral=[], red_flags=[], investigations=[], other=[])
+    demo = tmp_path / "demo.json"
+    demo.write_text(json.dumps({key: {"answer": ans.model_dump(), "model": "m"}}))
+    monkeypatch.setattr(qa, "_CACHE_FILE", tmp_path / "none.json")
+    monkeypatch.setattr(qa, "DEMO_CACHE_FILE", demo)
+    monkeypatch.setattr(qa, "_cache", None)
+    monkeypatch.setattr(qa, "_demo", None)
+    monkeypatch.setattr(qa, "parse", lambda **kw: (_ for _ in ()).throw(AssertionError("API called")))
+    r = qa.answer("demo q?", ctx, "kg")
+    assert r.cached and r.answer.startswith("from demo")

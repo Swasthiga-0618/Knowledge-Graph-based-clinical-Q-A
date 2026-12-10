@@ -10,7 +10,7 @@ from functools import lru_cache
 
 from pydantic import BaseModel, Field
 
-from .config import PROCESSED_DIR, settings
+from .config import PROCESSED_DIR, ROOT, settings
 from .graph import get_store, load_graph_json
 from .ingest import load_chunks, load_documents
 from .llm import parse
@@ -78,6 +78,7 @@ class QAResult:
     structured: ClinicalAnswer | None = None
     cached: bool = False
     model: str | None = None
+    cache_key: str | None = None
 
 
 # ------------------------------------------------------------------ citations
@@ -178,16 +179,22 @@ def render_sources(cites: list[dict]) -> str:
 
 # ---------------------------------------------------------------- answer cache
 _CACHE_FILE = PROCESSED_DIR / "answer_cache.json"
+# Pre-answered example questions, committed to git so a fresh deployment answers them instantly
+# without using API quota. Rebuild with `python scripts/build_demo_cache.py` after a graph rebuild.
+DEMO_CACHE_FILE = ROOT / "data" / "demo_answers.json"
 _cache_lock = threading.Lock()
 _cache: dict | None = None
+_demo: dict | None = None
 
 
 def _cache_get(key: str) -> dict | None:
-    global _cache
+    global _cache, _demo
     with _cache_lock:
         if _cache is None:
             _cache = json.loads(_CACHE_FILE.read_text(encoding="utf-8")) if _CACHE_FILE.exists() else {}
-        return _cache.get(key)
+        if _demo is None:
+            _demo = json.loads(DEMO_CACHE_FILE.read_text(encoding="utf-8")) if DEMO_CACHE_FILE.exists() else {}
+        return _cache.get(key) or _demo.get(key)
 
 
 def _cache_put(key: str, value: dict) -> None:
@@ -197,14 +204,34 @@ def _cache_put(key: str, value: dict) -> None:
 
 
 # ---------------------------------------------------------------------- answer
+def _prompt(question: str, ctx: Context) -> str:
+    return f"CONTEXT:\n{ctx.render()}\n\nQUESTION: {question}"
+
+
+def _cache_key(question: str, ctx: Context) -> str:
+    # Key covers the prompt text (so a rebuilt graph or new PDFs change it), the
+    # instructions/schema version, and the answer provider/models.
+    return hashlib.sha256("\x1f".join([PROMPT_VERSION, SYSTEM, settings.answer_provider,
+                                       ",".join(settings.answer_models), _prompt(question, ctx)]).encode()).hexdigest()
+
+
+def _retrieve(question: str, mode: str = "kg", backend: str | None = None) -> Context:
+    if mode == "baseline":
+        return BaselineRetriever(_chunk_index()).retrieve(question)
+    return _kg_retriever(backend).retrieve(question, max_facts=settings.max_facts,
+                                           n_chunks=settings.supporting_passages)
+
+
+def is_cached(question: str, mode: str = "kg") -> bool:
+    """True if this question would be answered from the cache (no API call)."""
+    return _cache_get(_cache_key(question, _retrieve(question, mode))) is not None
+
+
 def answer(question: str, ctx: Context, mode: str) -> QAResult:
     from . import llm
 
-    prompt = f"CONTEXT:\n{ctx.render()}\n\nQUESTION: {question}"
-    # Key covers the prompt text (so a rebuilt graph or new PDFs change it), the
-    # instructions/schema version, and the answer provider/models.
-    key = hashlib.sha256("\x1f".join([PROMPT_VERSION, SYSTEM, settings.answer_provider,
-                                      ",".join(settings.answer_models), prompt]).encode()).hexdigest()
+    prompt = _prompt(question, ctx)
+    key = _cache_key(question, ctx)
     hit = _cache_get(key)
     if hit:
         out, model, cached = ClinicalAnswer.model_validate(hit["answer"]), hit.get("model"), True
@@ -215,7 +242,7 @@ def answer(question: str, ctx: Context, mode: str) -> QAResult:
         _cache_put(key, {"answer": out.model_dump(), "model": model, "question": question, "mode": mode})
     num, cites = _number_refs(out, ctx)
     return QAResult(question, render_markdown(out, num), out.answerable, cites, ctx, mode,
-                    structured=out, cached=cached, model=model)
+                    structured=out, cached=cached, model=model, cache_key=key)
 
 
 @lru_cache(maxsize=1)
@@ -235,9 +262,4 @@ def _kg_retriever(backend: str | None = None) -> KGRetriever:
 def ask(question: str, mode: str = "kg", backend: str | None = None) -> QAResult:
     """Answer from the knowledge graph. mode="baseline" (plain text search, no graph) exists
     only so the evaluation can compare against it; the app and CLI always use the graph."""
-    if mode == "baseline":
-        ctx = BaselineRetriever(_chunk_index()).retrieve(question)
-    else:
-        ctx = _kg_retriever(backend).retrieve(question, max_facts=settings.max_facts,
-                                              n_chunks=settings.supporting_passages)
-    return answer(question, ctx, mode)
+    return answer(question, _retrieve(question, mode, backend), mode)

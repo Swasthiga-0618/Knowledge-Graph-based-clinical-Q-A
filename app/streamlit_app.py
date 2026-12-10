@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 from collections import defaultdict
@@ -15,6 +16,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from kgqa import qa  # noqa: E402
 from kgqa.config import GRAPH_FILE, PROCESSED_DIR  # noqa: E402
+from kgqa.examples import EXAMPLES  # noqa: E402
 from kgqa.graph import load_graph_json, stats  # noqa: E402
 from kgqa.ingest import load_documents  # noqa: E402
 from kgqa.llm import LLMRefusal, QuotaExhausted  # noqa: E402
@@ -22,19 +24,9 @@ from kgqa.qa import DISCLAIMER, ask, render_sources  # noqa: E402
 from kgqa.retrieval import fact_text  # noqa: E402
 
 FEEDBACK_FILE = PROCESSED_DIR / "feedback.jsonl"
-
-EXAMPLES = {
-    "💊 Treatment": ["What is the first-line inhaler treatment for moderate COPD?",
-                    "How is some dehydration from diarrhoea treated in a child?",
-                    "How is septic shock in children managed?"],
-    "🚩 Red flags & safety": ["What are the warning signs in dengue?",
-                             "Which drugs should be avoided for fever in dengue?",
-                             "When is lumbar puncture contraindicated in encephalitis?"],
-    "🏥 Referral": ["When should a child with diarrhoea be referred to hospital?",
-                   "When should a child with fever be referred to a tertiary care centre?"],
-    "🔗 Across STWs": ["Which conditions are treated with ceftriaxone, and at what dose?",
-                      "In which conditions is oxygen therapy recommended?"],
-}
+# Public demo: max new (non-cached) questions per visitor session, to protect the free API quota.
+# 0 = unlimited (default for local use). Set KGQA_SESSION_LIMIT in the deployment's secrets.
+SESSION_LIMIT = int(os.getenv("KGQA_SESSION_LIMIT", "0") or 0)
 
 TYPE_COLOURS = {"Condition": "#dbeafe", "Drug": "#dcfce7", "RedFlag": "#fee2e2", "Symptom": "#fef9c3",
                 "Sign": "#fef9c3", "Investigation": "#ede9fe", "CareLevel": "#ffedd5", "Procedure": "#e0f2fe",
@@ -63,6 +55,8 @@ def knowledge_base(graph_mtime: float) -> tuple[dict, dict, dict]:
 
 # --------------------------------------------------------------------- answering
 def run_question(question: str) -> dict:
+    if SESSION_LIMIT and st.session_state.new_questions >= SESSION_LIMIT and not qa.is_cached(question):
+        return {"question": question, "result": "limit", "took": 0.0}
     t = time.perf_counter()
     with st.status("Searching the knowledge graph and writing the answer…", expanded=False) as status:
         try:
@@ -71,6 +65,8 @@ def run_question(question: str) -> dict:
         except Exception as e:  # shown by render_outcome()
             res = e
             status.update(label="Something went wrong", state="error")
+    if not isinstance(res, Exception) and not res.cached:
+        st.session_state.new_questions += 1
     return {"question": question, "result": res, "took": time.perf_counter() - t}
 
 
@@ -181,7 +177,11 @@ def render_item(i: int, item: dict) -> None:
         st.markdown(item["question"])
     with st.chat_message("assistant", avatar="🩺"):
         res = item["result"]
-        if isinstance(res, QuotaExhausted):
+        if res == "limit":
+            st.info(f"**Demo limit reached.** This public demo answers {SESSION_LIMIT} new questions per "
+                    "visit to stay within its free API quota. The example questions still work, or run "
+                    "the app yourself from the GitHub repository.", icon="🔒")
+        elif isinstance(res, QuotaExhausted):
             st.error("**Today's free Gemini quota is used up.** It resets at midnight Pacific time "
                      "(about 1:30 pm IST). Questions asked before still work instantly.", icon="⏳")
         elif isinstance(res, LLMRefusal):
@@ -195,6 +195,7 @@ def render_item(i: int, item: dict) -> None:
 # ----------------------------------------------------------------------- sidebar
 refresh_if_rebuilt()
 st.session_state.setdefault("history", [])
+st.session_state.setdefault("new_questions", 0)
 
 with st.sidebar:
     st.subheader("📚 Knowledge base")
@@ -231,6 +232,9 @@ with st.sidebar:
             st.session_state.history = []
             st.rerun()
 
+    if SESSION_LIMIT:
+        left = max(SESSION_LIMIT - st.session_state.new_questions, 0)
+        st.caption(f"Demo: {left} of {SESSION_LIMIT} new questions left this visit. Example questions are unlimited.")
     st.caption(DISCLAIMER)
 
 
