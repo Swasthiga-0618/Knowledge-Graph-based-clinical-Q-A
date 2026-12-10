@@ -87,7 +87,13 @@ SPECIALTIES = {"paediatrics", "pulmonology", "psychiatry", "neurology", "ent", "
 
 @lru_cache(maxsize=1)
 def _documents_by_file() -> dict[str, dict]:
-    return {d["file"]: d for d in load_documents().values()}
+    docs = load_documents()
+    if not docs:  # fresh clone without documents.json: use the copy stored in graph.json
+        try:
+            docs = load_graph_json().get("documents", {})
+        except SystemExit:
+            docs = {}
+    return {d["file"]: d for d in docs.values() if d.get("file")}
 
 
 def doc_title(file: str | None) -> str:
@@ -220,9 +226,10 @@ def _chunk_index() -> ChunkIndex:
 @lru_cache(maxsize=2)
 def _kg_retriever(backend: str | None = None) -> KGRetriever:
     store = get_store(backend)
+    g = load_graph_json()
     if (backend or settings.graph_backend) != "neo4j":
-        store.load(load_graph_json())  # in-memory backend: load from graph.json
-    return KGRetriever(store, _chunk_index())
+        store.load(g)  # in-memory backend: load from graph.json
+    return KGRetriever(store, _chunk_index(), edges=g["edges"])
 
 
 def ask(question: str, mode: str = "kg", backend: str | None = None) -> QAResult:

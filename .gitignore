@@ -4,6 +4,10 @@ __pycache__/
 .env
 data/raw/*.pdf
 data/processed/*
+# Prebuilt knowledge graph + document metadata, so the app runs right after cloning.
+# (No PDF text: chunks.jsonl / pages.jsonl stay out; the PDFs may not be redistributed.)
+!data/processed/graph.json
+!data/processed/documents.json
 !data/processed/.gitkeep
 eval/results/
 .pytest_cache/

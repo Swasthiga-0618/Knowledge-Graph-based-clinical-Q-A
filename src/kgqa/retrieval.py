@@ -153,7 +153,7 @@ class KGRetriever:
     """
 
     def __init__(self, store: GraphStore, chunk_index: ChunkIndex | None = None,
-                 min_ratio: float = 0.5) -> None:
+                 min_ratio: float = 0.5, edges: list[dict] | None = None) -> None:
         self.store = store
         self.chunk_index = chunk_index
         self.min_ratio = min_ratio
@@ -167,6 +167,13 @@ class KGRetriever:
         for n, toks in zip(self.nodes, self.tok_sets):
             for t in toks:
                 self.word_docs[t].update(n.get("docs", []))
+        # The graph's own quoted evidence and qualifiers give a vocabulary per document, so
+        # this works from graph.json alone (no PDF text needed, e.g. in a fresh clone).
+        for e in edges or []:
+            blob = " ".join(str(e.get(k) or "") for k in
+                            ("evidence", "condition_note", "dose", "patient_group", "care_level"))
+            for t in set(tokens(blob)):
+                self.word_docs[t].add(e["doc_id"])
         for c in (chunk_index.chunks if chunk_index else []):
             for t in set(tokens(c["text"])):
                 self.word_docs[t].add(c["doc_id"])

@@ -1,0 +1,296 @@
+{
+  "1725952329-pulmonology-asthma": {
+    "doc_id": "1725952329-pulmonology-asthma",
+    "file": "1725952329_pulmonology_asthma.pdf",
+    "title": "Asthma",
+    "specialty": "Pulmonology",
+    "icd10": [
+      "J45"
+    ],
+    "pages": 1,
+    "size_bytes": 787598,
+    "sha256": "4a96115a9bbad018562082654e2d8ae90349a3a04bdfcbbebda790fc56e3fc8c",
+    "pdf_created": "2019-10-07",
+    "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952329_pulmonology_asthma.pdf",
+    "ingested_at": "2026-12-10T10:05:15+00:00"
+  },
+  "1725952329-pulmonology-chronic-obstructive-pulmonary-disease": {
+    "doc_id": "1725952329-pulmonology-chronic-obstructive-pulmonary-disease",
+    "file": "1725952329_pulmonology_chronic_obstructive_pulmonary_disease.pdf",
+    "title": "Chronic Obstructive Pulmonary Disease",
+    "specialty": "Pulmonology",
+    "icd10": [
+      "J44.9"
+    ],
+    "pages": 1,
+    "size_bytes": 1033006,
+    "sha256": "15e5aba9f91adcdcaf14a9700bca51100071bc1261ef0f1070ada0345333ad6f",
+    "pdf_created": "2019-10-07",
+    "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952329_pulmonology_chronic_obstructive_pulmonary_disease.pdf",
+    "ingested_at": "2026-12-10T10:05:15+00:00"
+  },
+  "1725952336-paediatrics-severe-pneumonia": {
+    "doc_id": "1725952336-paediatrics-severe-pneumonia",
+    "file": "1725952336_paediatrics_severe_pneumonia.pdf",
+    "title": "Severe Pneumonia",
+    "specialty": "Paediatrics",
+    "icd10": [
+      "J18.9"
+    ],
+    "pages": 1,
+    "size_bytes": 845995,
+    "sha256": "71902c9b3a61d97e4192d062cb46d5b27003331855679de41b212720eaf2574f",
+    "pdf_created": "2019-10-07",
+    "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952336_paediatrics_severe_pneumonia.pdf",
+    "ingested_at": "2026-12-10T10:05:15+00:00"
+  },
+  "1725952337-paediatrics-severe-acute-malnutrition": {
+    "doc_id": "1725952337-paediatrics-severe-acute-malnutrition",
+    "file": "1725952337_paediatrics_severe_acute_malnutrition.pdf",
+    "title": "Severe Acute Malnutrition",
+    "specialty": "Paediatrics",
+    "icd10": [
+      "E43"
+    ],
+    "pages": 1,
+    "size_bytes": 797857,
+    "sha256": "0d7bf610dd5ffc8004b0962842e434956fea428a51dafcd016f9c25221dac144",
+    "pdf_created": "2019-10-07",
+    "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952337_paediatrics_severe_acute_malnutrition.pdf",
+    "ingested_at": "2026-12-10T10:05:15+00:00"
+  },
+  "1725952338-paediatrics-dengue-fever": {
+    "doc_id": "1725952338-paediatrics-dengue-fever",
+    "file": "1725952338_paediatrics_dengue_fever.pdf",
+    "title": "Dengue Fever",
+    "specialty": "Paediatrics",
+    "icd10": [
+      "A90"
+    ],
+    "pages": 1,
+    "size_bytes": 880950,
+    "sha256": "81b6c4477a3902de582653c1273668f7ec8cbcab8688f6ee126f4a373b2f90f5",
+    "pdf_created": "2019-10-07",
+    "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952338_paediatrics_dengue_fever.pdf",
+    "ingested_at": "2026-12-10T10:05:15+00:00"
+  },
+  "1725952338-paediatrics-diarrhea": {
+    "doc_id": "1725952338-paediatrics-diarrhea",
+    "file": "1725952338_paediatrics_diarrhea.pdf",
+    "title": "Diarrhea",
+    "specialty": "Paediatrics",
+    "icd10": [
+      "R19.7"
+    ],
+    "pages": 1,
+    "size_bytes": 835961,
+    "sha256": "22a2fcdfb18c7a5c1fce3c366090d4b34041a9ba8cd4372683e1cc7e96ca7b38",
+    "pdf_created": "2019-10-07",
+    "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952338_paediatrics_diarrhea.pdf",
+    "ingested_at": "2026-12-10T10:05:15+00:00"
+  },
+  "1725952338-paediatrics-fever-in-children": {
+    "doc_id": "1725952338-paediatrics-fever-in-children",
+    "file": "1725952338_paediatrics_fever_in_children.pdf",
+    "title": "Fever In Children",
+    "specialty": "Paediatrics",
+    "icd10": [
+      "R50"
+    ],
+    "pages": 1,
+    "size_bytes": 832962,
+    "sha256": "db1e43075e879b04cdc8ad471d83b73eddc9fd156578ae4a7f2240984af778ce",
+    "pdf_created": "2019-10-07",
+    "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952338_paediatrics_fever_in_children.pdf",
+    "ingested_at": "2026-12-10T10:05:15+00:00"
+  },
+  "1725952338-paediatrics-sepsis-and-septic-shock-in-children": {
+    "doc_id": "1725952338-paediatrics-sepsis-and-septic-shock-in-children",
+    "file": "1725952338_paediatrics_sepsis_and_septic_shock_in_children.pdf",
+    "title": "Sepsis And Septic Shock In Children",
+    "specialty": "Paediatrics",
+    "icd10": [],
+    "pages": 1,
+    "size_bytes": 780667,
+    "sha256": "1583389fc8d0d342b3bfc9fd75c521a54aac8589dcc28ad1dd5829d18cf881cf",
+    "pdf_created": "2019-10-07",
+    "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952338_paediatrics_sepsis_and_septic_shock_in_children.pdf",
+    "ingested_at": "2026-12-10T10:05:15+00:00"
+  },
+  "1725959608-paediatrics-acute-encephalitis-syndrome": {
+    "doc_id": "1725959608-paediatrics-acute-encephalitis-syndrome",
+    "file": "1725959608_paediatrics_acute_encephalitis_syndrome.pdf",
+    "title": "Acute Encephalitis Syndrome",
+    "specialty": "Paediatrics",
+    "icd10": [
+      "G04"
+    ],
+    "pages": 1,
+    "size_bytes": 816583,
+    "sha256": "d500a73567eba521d0e84a69c029608eda9353810fa564bf2dde904cb8e60394",
+    "pdf_created": "2019-10-07",
+    "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725959608_paediatrics_acute_encephalitis_syndrome.pdf",
+    "ingested_at": "2026-12-10T10:05:15+00:00"
+  },
+  "1725963734-pulmonology-acute-respiratory-infections": {
+    "doc_id": "1725963734-pulmonology-acute-respiratory-infections",
+    "file": "1725963734_pulmonology_acute_respiratory_infections.pdf",
+    "title": "Acute Respiratory Infections",
+    "specialty": "Pulmonology",
+    "icd10": [
+      "J09-J18"
+    ],
+    "pages": 1,
+    "size_bytes": 1739946,
+    "sha256": "69ef4297568165b53a3906579e5bde9adb35767ae1e245fcf5ced15be58e943f",
+    "pdf_created": "2019-10-07",
+    "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725963734_pulmonology_acute_respiratory_infections.pdf",
+    "ingested_at": "2026-12-10T10:05:15+00:00"
+  },
+  "1726568617-thermal-care-newborn": {
+    "doc_id": "1726568617-thermal-care-newborn",
+    "file": "1726568617_thermal_care_newborn.pdf",
+    "title": "Thermal Care Newborn",
+    "specialty": "Neonatology",
+    "icd10": [
+      "P81.8"
+    ],
+    "pages": 1,
+    "size_bytes": 409754,
+    "sha256": "9df8217c91474c7fa21c7a8fbb41dbf40b2efe77899d7e36ebd7e828228c1b4c",
+    "pdf_created": "2022-07-12",
+    "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568617_thermal_care_newborn.pdf",
+    "ingested_at": "2026-12-10T10:05:15+00:00"
+  },
+  "1726568618-sepsis-neonates": {
+    "doc_id": "1726568618-sepsis-neonates",
+    "file": "1726568618_sepsis_neonates.pdf",
+    "title": "Sepsis Neonates",
+    "specialty": "Neonatology",
+    "icd10": [
+      "P36"
+    ],
+    "pages": 1,
+    "size_bytes": 356311,
+    "sha256": "44c5b9c5cbf38c7ef4eabd4acc09a3abbccfa90dabc110d60bf2a4a67cc0fd29",
+    "pdf_created": "2022-07-12",
+    "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568618_sepsis_neonates.pdf",
+    "ingested_at": "2026-12-10T10:05:15+00:00"
+  },
+  "1726568619-neonatal-transport": {
+    "doc_id": "1726568619-neonatal-transport",
+    "file": "1726568619_neonatal_transport.pdf",
+    "title": "Neonatal Transport",
+    "specialty": "Neonatology",
+    "icd10": [],
+    "pages": 1,
+    "size_bytes": 348213,
+    "sha256": "37cf031358a44efb375d5b72dcc3afb9bb2f155bedaaba8ea1fef0b6e31e91bf",
+    "pdf_created": "2022-07-12",
+    "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568619_neonatal_transport.pdf",
+    "ingested_at": "2026-12-10T10:05:15+00:00"
+  },
+  "1726568619-post-asphyxial": {
+    "doc_id": "1726568619-post-asphyxial",
+    "file": "1726568619_post_asphyxial.pdf",
+    "title": "Post Asphyxial",
+    "specialty": null,
+    "icd10": [
+      "P21.0"
+    ],
+    "pages": 1,
+    "size_bytes": 432116,
+    "sha256": "c9d29c75bbc0556dbe2f81e0fcfea86eb63b156e5a5b97fb3b175a4fd2e800a0",
+    "pdf_created": "2022-07-12",
+    "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568619_post_asphyxial.pdf",
+    "ingested_at": "2026-12-10T10:05:15+00:00"
+  },
+  "1726568619-respiratory-distress": {
+    "doc_id": "1726568619-respiratory-distress",
+    "file": "1726568619_respiratory_distress.pdf",
+    "title": "Respiratory Distress",
+    "specialty": null,
+    "icd10": [
+      "P22.0"
+    ],
+    "pages": 1,
+    "size_bytes": 449046,
+    "sha256": "183dc029729f56e811a47f2a616c481dbdd3c013c49cf6662dc209b33c666b18",
+    "pdf_created": "2022-07-12",
+    "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568619_respiratory_distress.pdf",
+    "ingested_at": "2026-12-10T10:05:15+00:00"
+  },
+  "1726568620-neonatal-emergency-triage": {
+    "doc_id": "1726568620-neonatal-emergency-triage",
+    "file": "1726568620_neonatal_emergency_triage.pdf",
+    "title": "Neonatal Emergency Triage",
+    "specialty": "Neonatology",
+    "icd10": [],
+    "pages": 1,
+    "size_bytes": 352398,
+    "sha256": "093af83f8bf660fcfecd94375ff8b1b7d93a4b59af3ffdcdff448764297c2602",
+    "pdf_created": "2022-07-12",
+    "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568620_neonatal_emergency_triage.pdf",
+    "ingested_at": "2026-12-10T10:05:15+00:00"
+  },
+  "1726568620-neonatal-hypoglycemia": {
+    "doc_id": "1726568620-neonatal-hypoglycemia",
+    "file": "1726568620_neonatal_hypoglycemia.pdf",
+    "title": "Neonatal Hypoglycemia",
+    "specialty": "Neonatology",
+    "icd10": [
+      "P70.4"
+    ],
+    "pages": 1,
+    "size_bytes": 350041,
+    "sha256": "bef4a69e7af8640719b142d6eac969a3c18631b2c7638a329d6dd52f59ab0b94",
+    "pdf_created": "2022-07-12",
+    "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568620_neonatal_hypoglycemia.pdf",
+    "ingested_at": "2026-12-10T10:05:15+00:00"
+  },
+  "1726568620-neonatal-jaundice": {
+    "doc_id": "1726568620-neonatal-jaundice",
+    "file": "1726568620_neonatal_jaundice.pdf",
+    "title": "Neonatal Jaundice",
+    "specialty": "Neonatology",
+    "icd10": [
+      "P59.9"
+    ],
+    "pages": 1,
+    "size_bytes": 376768,
+    "sha256": "19aadebc9175451e411416f50a78a2c2009116208205082a12ccdd978f46ac12",
+    "pdf_created": "2022-07-12",
+    "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568620_neonatal_jaundice.pdf",
+    "ingested_at": "2026-12-10T10:05:15+00:00"
+  },
+  "1726568620-neonatal-seizures": {
+    "doc_id": "1726568620-neonatal-seizures",
+    "file": "1726568620_neonatal_seizures.pdf",
+    "title": "Neonatal Seizures",
+    "specialty": "Neonatology",
+    "icd10": [
+      "P90"
+    ],
+    "pages": 1,
+    "size_bytes": 372670,
+    "sha256": "b5e045f4fc8a6104b141d4b51aa536e5c4ea3de18e272e721c609655f2395676",
+    "pdf_created": "2022-07-12",
+    "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568620_neonatal_seizures.pdf",
+    "ingested_at": "2026-12-10T10:05:15+00:00"
+  },
+  "1726568622-feeds-fluids-in-neonates": {
+    "doc_id": "1726568622-feeds-fluids-in-neonates",
+    "file": "1726568622_feeds_fluids_in_neonates.pdf",
+    "title": "Feeds Fluids In Neonates",
+    "specialty": "Neonatology",
+    "icd10": [
+      "R63.3"
+    ],
+    "pages": 1,
+    "size_bytes": 381134,
+    "sha256": "c4bbe7b82b079f04ac022f694f50e2e21b84d5bd4c2dc1d602609b7fecb01d65",
+    "pdf_created": "2022-07-12",
+    "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568622_feeds_fluids_in_neonates.pdf",
+    "ingested_at": "2026-12-10T10:05:15+00:00"
+  }
+}

@@ -8,6 +8,32 @@ knowledge graph only**, and each fact is cited to its source PDF, page and quote
 
 > For education and decision support only. Not a substitute for clinical judgement.
 
+## Quick start (try it in 2 minutes)
+
+The repository includes a **prebuilt knowledge graph** (`data/processed/graph.json`, built from
+10 paediatric and pulmonology STWs), so you can ask questions straight away, without
+downloading PDFs or running extraction:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+pip install -e .
+copy .env.example .env        # then put your free Gemini key in .env: GEMINI_API_KEY=...
+streamlit run app/streamlit_app.py
+```
+
+Get a free key at https://aistudio.google.com/apikey. The app opens at http://localhost:8501.
+Try one of the example questions, or from the command line:
+
+```powershell
+python -m kgqa ask "Which conditions are treated with ceftriaxone, and at what dose?"
+```
+
+The graph holds extracted facts with short quotes and links to the official ICMR PDFs. The
+PDFs themselves are not included, since ICMR does not permit redistribution. To rebuild the
+graph from the PDFs or add more STWs, follow *Setup* and *Run* below.
+
 ## Architecture
 
 ```
