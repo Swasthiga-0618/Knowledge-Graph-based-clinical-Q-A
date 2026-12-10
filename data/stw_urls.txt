@@ -1,0 +1,21 @@
+# One official ICMR STW PDF URL per line. Lines starting with # are ignored.
+https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952338_paediatrics_dengue_fever.pdf
+https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952338_paediatrics_diarrhea.pdf
+https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952338_paediatrics_fever_in_children.pdf
+https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952336_paediatrics_severe_pneumonia.pdf
+https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952337_paediatrics_severe_acute_malnutrition.pdf
+https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952338_paediatrics_sepsis_and_septic_shock_in_children.pdf
+https://www.icmr.gov.in/icmrobject/uploads/STWs/1725959608_paediatrics_acute_encephalitis_syndrome.pdf
+https://www.icmr.gov.in/icmrobject/uploads/STWs/1725963734_pulmonology_acute_respiratory_infections.pdf
+https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952329_pulmonology_asthma.pdf
+https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952329_pulmonology_chronic_obstructive_pulmonary_disease.pdf
+https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568617_thermal_care_newborn.pdf
+https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568618_sepsis_neonates.pdf
+https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568619_neonatal_transport.pdf
+https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568619_post_asphyxial.pdf
+https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568619_respiratory_distress.pdf
+https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568620_neonatal_emergency_triage.pdf
+https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568620_neonatal_hypoglycemia.pdf
+https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568620_neonatal_jaundice.pdf
+https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568620_neonatal_seizures.pdf
+https://www.icmr.gov.in/icmrobject/uploads/STWs/1726568622_feeds_fluids_in_neonates.pdf

@@ -1,0 +1,2 @@
+{"id": "example-1", "question": "<question answerable from one STW>", "reference_answer": "<exact answer copied from the STW>", "source_file": "<file name in data/raw>.pdf", "answerable": true}
+{"id": "example-2", "question": "<question the STWs do NOT cover, to test abstention>", "reference_answer": "Not covered in the provided STWs.", "answerable": false}
