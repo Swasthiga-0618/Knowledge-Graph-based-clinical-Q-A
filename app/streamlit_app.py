@@ -232,11 +232,6 @@ with st.sidebar:
     if SESSION_LIMIT:
         left = max(SESSION_LIMIT - st.session_state.new_questions, 0)
         st.caption(f"Demo: {left} of {SESSION_LIMIT} new questions left this visit. Example questions are unlimited.")
-    st.divider()
-    st.caption("**About this demo**  \n"
-               "Independent project, not affiliated with or endorsed by ICMR.  \n"
-               "Questions are sent to Google's Gemini API, so don't enter patient details.  \n"
-               "For education only, not medical advice. Verify answers against the cited STW.")
 
 
 # -------------------------------------------------------------------------- main
